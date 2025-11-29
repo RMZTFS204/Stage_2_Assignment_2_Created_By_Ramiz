@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Hammer + PNG Scroll Animation</title>
+
+  <!-- Load model-viewer for 3D model -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.1/model-viewer.min.js"></script>
+
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Interactive 3D Hammer</h1>
+    <p class="subtitle">Rotate the hammer and watch the scroll animation below</p>
+  </header>
+
+  <!-- STAGE 1: 3D MODEL -->
+  <section id="model-section">
+    <!-- User instructions -->
+    <p class="model-instructions">
+      How to use the 3D Hammer Model:<br>
+      1. Click and drag to rotate the hammer.<br>
+      2. Scroll to zoom in or out.<br>
+      3. Hold Shift + drag to pan.<br>
+      4. Press the blue button to start or stop the rotation.
+    </p>
+
+    <model-viewer id="main-model"
+      src="assets/hammer_on_a_metal_case_the_tools_of_shoemaker_21852.glb"
+      alt="Hammer on a metal case"
+      camera-controls
+      auto-rotate
+      shadow-intensity="1"
+      environment-image="neutral">
+
+      <!-- Hotspot: Hammer -->
+      <button slot="hotspot-hammer"
+        data-position="0m 0.25m 0m"
+        data-normal="0m 1m 0m"
+        class="hotspot-label">
+        Hammer
+      </button>
+
+      <!-- Hotspot: Metal Case -->
+      <button slot="hotspot-case"
+        data-position="-0.25m 0m -0.25m"
+        data-normal="0m 1m 0m"
+        class="hotspot-label">
+        Metal Case
+      </button>
+    </model-viewer>
+
+    <!-- Toggle Rotation Button -->
+    <button id="toggle-rotate">Stop Rotation</button>
+  </section>
+
+  <!-- STAGE 2: PNG SCROLL ANIMATION -->
+  <section id="animation-section">
+    <h2>Scroll to Play Animation</h2>
+    <!-- This image will change as the user scrolls -->
+    <img id="sequence-image" src="PNG Sequence/frame_00000.png" alt="PNG animation">
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <small>Created for MMDD 226 Assignment – Stage 2</small>
+  </footer>
+
+  <!-- Link to JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
